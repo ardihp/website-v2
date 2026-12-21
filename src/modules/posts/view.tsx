@@ -212,7 +212,7 @@ export default function PostsView({ posts, searchQuery }: PostsViewProps) {
                   className={cn(
                     "w-fit px-[10px] py-[5px] rounded-lg shadow-inner shadow-secondary/10 duration-200 cursor-pointer",
                     selectedTags.includes(tag)
-                      ? "dark:shadow-zinc-700 dark:bg-zinc-900/40 bg-secondary/[0.2]"
+                      ? "bg-secondary/[0.2]"
                       : "bg-transparent",
                     !availableTags.includes(tag) &&
                       !selectedTags.includes(tag) &&

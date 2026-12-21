@@ -93,7 +93,7 @@ export default function PostBySlugView({
               <BreadcrumbItem>
                 <Link
                   href="/"
-                  className="dark:text-white text-secondary opacity-50 hover:opacity-80 font-medium duration-200 text-xs md:text-base"
+                  className="text-secondary opacity-50 hover:opacity-80 font-medium duration-200 text-xs md:text-base"
                 >
                   Home
                 </Link>
@@ -102,13 +102,13 @@ export default function PostBySlugView({
               <BreadcrumbItem>
                 <Link
                   href="/posts"
-                  className="dark:text-white text-secondary opacity-50 hover:opacity-80 font-medium duration-200 text-xs md:text-base"
+                  className="text-secondary opacity-50 hover:opacity-80 font-medium duration-200 text-xs md:text-base"
                 >
                   Posts
                 </Link>
               </BreadcrumbItem>
               <BreadcrumbSeparator>/</BreadcrumbSeparator>
-              <BreadcrumbItem className="dark:text-white text-secondary opacity-80 font-medium text-xs md:text-base">
+              <BreadcrumbItem className="text-secondary opacity-80 font-medium text-xs md:text-base">
                 {post.body.title}
               </BreadcrumbItem>
             </BreadcrumbList>
@@ -119,14 +119,14 @@ export default function PostBySlugView({
               {post.body.tags.split(", ")?.map((tag: string, index: number) => (
                 <div
                   key={index}
-                  className="shadow-inner shadow-secondary/10 dark:shadow-zinc-700 dark:bg-zinc-900/40 bg-secondary/[0.02] dark:text-white/70 text-secondary/70 font-medium text-xs md:text-sm py-2 px-3 rounded-full"
+                  className="shadow-inner shadow-secondary/10 bg-secondary/[0.02] text-secondary/70 font-medium text-xs md:text-sm py-2 px-3 rounded-full"
                 >
                   {tag}
                 </div>
               ))}
             </div>
             <div className="flex flex-col gap-2">
-              <h1 className="font-[600] text-[30px] sm:text-[36px] md:text-[48px] leading-none dark:text-white text-secondary/70 text-balance">
+              <h1 className="font-[600] text-[30px] sm:text-[36px] md:text-[48px] leading-none text-secondary/70 text-balance">
                 {post.body.title}
               </h1>
               <p className="font-manrope font-bold text-secondary/50">
@@ -146,7 +146,7 @@ export default function PostBySlugView({
               <div className="flex flex-col gap-[2px]">
                 <p className="text-secondary/50 font-medium text-xs">Author</p>
 
-                <p className="font-manrope text-sm font-black dark:text-white/70 text-secondary/70">
+                <p className="font-manrope text-sm font-black text-secondary/70">
                   Ardiansyah Halim Putra
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function PostBySlugView({
                   Posted On
                 </p>
 
-                <p className="font-manrope text-sm font-black dark:text-white/70 text-secondary/70">
+                <p className="font-manrope text-sm font-black text-secondary/70">
                   {dayjs(post.body.publishedOn).format("DD MMMM, YYYY")}
                 </p>
               </div>
@@ -166,7 +166,7 @@ export default function PostBySlugView({
                   Reading Time
                 </p>
 
-                <p className="font-manrope text-sm font-black dark:text-white/70 text-secondary/70">
+                <p className="font-manrope text-sm font-black text-secondary/70">
                   {readingTime} min{readingTime > 1 && "s"}
                 </p>
               </div>
@@ -180,24 +180,21 @@ export default function PostBySlugView({
           </div>
 
           <div className="hidden lg:block w-full max-w-[320px] h-full sticky top-20">
-            <article className="gap-4 mt-6 border-2 border-dashed border-secondary/20 dark:border-zinc-700/60 rounded-[20px] p-6 pt-8 relative shadow-inner dark:shadow-none shadow-secondary/10 dark:shadow-zinc-700">
-              <div
-                className="absolute top-[-28px] left-[26px] w-fit p-2 px-3 bg-primary dark:bg-[#121212] bg-[url('/bg-noise.png')] bg-blend-exclusion dark:bg-blend-normal"
-                style={{ backgroundSize: "110px" }}
-              >
-                <div className="p-3 rounded-[8px] w-fit h-fit shadow-inner shadow-secondary/10 dark:shadow-zinc-700 dark:bg-zinc-900/40 bg-secondary/[0.2]">
+            <article className="gap-4 mt-6 border-2 border-dashed border-secondary/20 rounded-[20px] p-6 pt-8 relative shadow-inner shadow-secondary/10">
+              <div className="absolute top-[-28px] left-[26px] w-fit p-2 px-3 bg-primary">
+                <div className="p-3 rounded-[8px] w-fit h-fit shadow-inner shadow-secondary/10 bg-secondary/[0.2]">
                   <p className="shadowed-text text-primary text-[16px] font-[600]">
                     On This Page
                   </p>
                 </div>
               </div>
 
-              <section className="rounded-[20px] w-fit h-fit dark:bg-zinc-900/40 bg-secondary/[0.01] flex flex-col gap-3">
+              <section className="rounded-[20px] w-fit h-fit bg-secondary/[0.01] flex flex-col gap-3">
                 {tableContents.map((content: string, key: number) => (
                   <p
                     key={key}
                     className={cn(
-                      "font-manrope font-bold text-sm text-secondary/20 dark:text-white/70 text-pretty duration-200 cursor-pointer hover:text-secondary/70",
+                      "font-manrope font-bold text-sm text-secondary/20 text-pretty duration-200 cursor-pointer hover:text-secondary/70",
                       currentActive === key && "text-secondary/70",
                     )}
                     onClick={() =>

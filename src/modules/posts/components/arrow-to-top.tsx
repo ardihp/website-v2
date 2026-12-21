@@ -18,7 +18,7 @@ export default function ArrowToTop({ showScroll }: { showScroll: boolean }) {
       >
         <IconArrowNarrowUp
           size={20}
-          className="dark:text-white text-secondary"
+          className="text-secondary"
         />
       </motion.div>
 
@@ -35,7 +35,7 @@ export default function ArrowToTop({ showScroll }: { showScroll: boolean }) {
       >
         <IconArrowNarrowUp
           size={20}
-          className="dark:text-white text-secondary"
+          className="text-secondary"
         />
       </motion.div>
     </>

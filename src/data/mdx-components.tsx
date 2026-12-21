@@ -11,7 +11,7 @@ export const mdxComponents = {
   p: (props: any) => (
     <p
       {...props}
-      className="text-xs md:text-sm font-bold font-manrope text-secondary/50 dark:text-white/70 my-4 leading-[1.3rem] md:leading-[1.6rem] text-pretty first:mt-0"
+      className="text-xs md:text-sm font-bold font-manrope text-secondary/50 my-4 leading-[1.3rem] md:leading-[1.6rem] text-pretty first:mt-0"
     />
   ),
   h2: (props: any) => {
@@ -19,13 +19,13 @@ export const mdxComponents = {
 
     return (
       <Link href={`#${anchor}`} className="group relative" passHref>
-        <p className="absolute top-0 -left-4 group-hover:-left-5 font-medium text-md text-secondary/50 dark:text-white/70 opacity-0 group-hover:opacity-100 duration-200">
+        <p className="absolute top-0 -left-4 group-hover:-left-5 font-medium text-md text-secondary/50 opacity-0 group-hover:opacity-100 duration-200">
           #
         </p>
         <h2
           {...props}
           id={anchor}
-          className="text-lg md:text-xl font-semibold text-secondary/70 dark:text-white text-pretty leading-[1.4rem] md:leading-[1.6rem] my-5 scroll-mt-20 hover:underline underline-offset-2"
+          className="text-lg md:text-xl font-semibold text-secondary/70 text-pretty leading-[1.4rem] md:leading-[1.6rem] my-5 scroll-mt-20 hover:underline underline-offset-2"
         />
       </Link>
     );
@@ -35,13 +35,13 @@ export const mdxComponents = {
 
     return (
       <Link href={`#${anchor}`} className="group relative" passHref>
-        <p className="absolute top-0 -left-4 group-hover:-left-5 font-medium text-md text-secondary/50 dark:text-white/70 opacity-0 group-hover:opacity-100 duration-200">
+        <p className="absolute top-0 -left-4 group-hover:-left-5 font-medium text-md text-secondary/50 opacity-0 group-hover:opacity-100 duration-200">
           #
         </p>
         <h3
           {...props}
           id={anchor}
-          className="font-semibold text-secondary/70 dark:text-white my-5 text-pretty leading-[1.4rem] md:leading-[1.6rem] scroll-mt-20 first:mt-0 hover:underline underline-offset-2"
+          className="font-semibold text-secondary/70 my-5 text-pretty leading-[1.4rem] md:leading-[1.6rem] scroll-mt-20 first:mt-0 hover:underline underline-offset-2"
         />
       </Link>
     );

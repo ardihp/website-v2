@@ -27,7 +27,7 @@ export default function WorkItem({
     <DelayedItem start={start} end={end} delay={delay}>
       <div
         className={cn(
-          "flex flex-col md:flex-row gap-4 md:gap-10 justify-between shadow-inner shadow-secondary/10 dark:shadow-zinc-700/80 border-style group border-solid dark:border-opacity-50 hover:dark:border-opacity-100 p-4 rounded-[16px] h-fit dark:bg-zinc-900/40 bg-secondary/[0.01] overflow-hidden",
+          "flex flex-col md:flex-row gap-4 md:gap-10 justify-between shadow-inner shadow-secondary/10 border-style group border-solid p-4 rounded-[16px] h-fit bg-secondary/[0.01] overflow-hidden",
           className,
         )}
       >

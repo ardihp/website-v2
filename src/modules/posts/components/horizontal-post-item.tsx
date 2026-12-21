@@ -20,43 +20,43 @@ interface HorizontalPostItemProps {
 export default function HorizontalPostItem({ post }: HorizontalPostItemProps) {
   return (
     <Link href={`/posts/${post.slug}`} passHref>
-      <div className="flex flex-col-reverse sm:flex-row items-start gap-2 h-full p-4 sm:p-0 w-full group rounded-[16px] sm:rounded-[24px] shadow-inner shadow-secondary/10 dark:shadow-zinc-700 dark:bg-zinc-900/40 bg-secondary/[0.01] scale-100 relative duration-200 active:top-0 active:scale-[0.99] overflow-hidden">
+      <div className="flex flex-col-reverse sm:flex-row items-start gap-2 h-full p-4 sm:p-0 w-full group rounded-[16px] sm:rounded-[24px] shadow-inner shadow-secondary/10 bg-secondary/[0.01] scale-100 relative duration-200 active:top-0 active:scale-[0.99] overflow-hidden">
         <div className="flex flex-col gap-2 sm:gap-3 pt-2 sm:p-4 sm:px-8 sm:pt-6 w-full sm:h-full">
           <div className="flex gap-1 items-center">
-            <p className="text-xs font-medium text-secondary/40 dark:text-white/70">
+            <p className="text-xs font-medium text-secondary/40">
               {dayjs(post.body.publishedOn).format("MMM DD, YYYY")}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-1">
-            <p className="font-fredoka text-lg font-medium leading-5 md:leading-6 text-pretty line-clamp-2 text-secondary/60 dark:text-white">
+            <p className="font-fredoka text-lg font-medium leading-5 md:leading-6 text-pretty line-clamp-2 text-secondary/60">
               {post.body.title}
             </p>
-            <p className="font-manrope text-xs font-bold text-pretty line-clamp-2 text-secondary/40 dark:text-white/60">
+            <p className="font-manrope text-xs font-bold text-pretty line-clamp-2 text-secondary/40">
               {post.body.abstract}
             </p>
           </div>
 
           <div className="flex items-center gap-2 group-hover:gap-3 duration-200 sm:mt-auto">
-            <p className="text-xs md:text-sm font-medium text-secondary/60 dark:text-white">
+            <p className="text-xs md:text-sm font-medium text-secondary/60">
               Read More
             </p>
             <div className="flex items-center mt-[2px]">
               <IconArrowNarrowRight
                 size={20}
-                className="text-secondary/70 dark:text-white/70"
+                className="text-secondary/70"
               />
               <IconChevronRight
                 size={12}
-                className="text-secondary/70 dark:text-white/70 stroke-[4px] relative -left-1 opacity-0 group-hover:opacity-100 duration-200 delay-200 group-hover:delay-0"
+                className="text-secondary/70 stroke-[4px] relative -left-1 opacity-0 group-hover:opacity-100 duration-200 delay-200 group-hover:delay-0"
               />
               <IconChevronRight
                 size={12}
-                className="text-secondary/70 dark:text-white/70 stroke-[4px] relative -left-2 opacity-0 group-hover:opacity-100 duration-200 delay-100"
+                className="text-secondary/70 stroke-[4px] relative -left-2 opacity-0 group-hover:opacity-100 duration-200 delay-100"
               />
               <IconChevronRight
                 size={12}
-                className="text-secondary/70 dark:text-white/70 stroke-[4px] relative -left-3 opacity-0 group-hover:opacity-100 duration-200 group-hover:delay-200"
+                className="text-secondary/70 stroke-[4px] relative -left-3 opacity-0 group-hover:opacity-100 duration-200 group-hover:delay-200"
               />
             </div>
           </div>

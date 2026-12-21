@@ -24,15 +24,15 @@ function ContactItem({ icon, text, title, link }: ContactItemProps) {
     <Link href={link} className="group w-fit" target="_blank" passHref>
       <div className="flex items-center gap-2 text-xs md:text-base">
         {icon}
-        <IconSlash className="text-secondary/70 dark:text-white" size={16} />
-        <p className="font-medium text-secondary/50 dark:text-white/70">
+        <IconSlash className="text-secondary/70" size={16} />
+        <p className="font-medium text-secondary/50">
           {title}
         </p>
-        <IconSlash className="text-secondary/70 dark:text-white" size={16} />
-        <p className="font-medium text-secondary/70 dark:text-white">{text}</p>
+        <IconSlash className="text-secondary/70" size={16} />
+        <p className="font-medium text-secondary/70">{text}</p>
 
         <IconExternalLink
-          className="text-secondary/70 dark:text-white mt-[2px] ml-0 opacity-0 group-hover:opacity-100 group-hover:ml-2 duration-300"
+          className="text-secondary/70 mt-[2px] ml-0 opacity-0 group-hover:opacity-100 group-hover:ml-2 duration-300"
           size={16}
         />
       </div>
@@ -42,12 +42,9 @@ function ContactItem({ icon, text, title, link }: ContactItemProps) {
 
 export default function ContactSection() {
   return (
-    <article className="gap-4 border-2 border-dashed border-secondary/20 dark:border-zinc-700/60 rounded-[20px] md:rounded-[32px] relative shadow-inner dark:shadow-none shadow-secondary/10 dark:shadow-zinc-700">
-      <section
-        className="absolute top-[-28px] md:top-[-40px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary dark:bg-[#121212] bg-[url('/bg-noise.png')] bg-blend-exclusion dark:bg-blend-normal"
-        style={{ backgroundSize: "110px" }}
-      >
-        <div className="p-3 md:p-4 rounded-[8px] md:rounded-[14px] w-fit h-fit shadow-inner shadow-secondary/10 dark:shadow-zinc-700 dark:bg-zinc-900/40 bg-secondary/[0.2]">
+    <article className="gap-4 border-2 border-dashed border-secondary/20 rounded-[20px] md:rounded-[32px] relative shadow-inner shadow-secondary/10">
+      <section className="absolute top-[-28px] md:top-[-40px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
+        <div className="p-3 md:p-4 rounded-[8px] md:rounded-[14px] w-fit h-fit shadow-inner shadow-secondary/10 bg-secondary/[0.2]">
           <p className="shadowed-text text-primary text-[16px] md:text-[20px] font-[600]">
             Contacts
           </p>
@@ -60,7 +57,7 @@ export default function ContactSection() {
         <div className="flex flex-col gap-4 md:gap-6">
           <ContactItem
             icon={
-              <IconBrandGmail className="text-secondary/50 dark:text-white/70 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
+              <IconBrandGmail className="text-secondary/50 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
             }
             title="email"
             text="ardihp8@gmail.com"
@@ -68,7 +65,7 @@ export default function ContactSection() {
           />
           <ContactItem
             icon={
-              <IconBrandInstagram className="text-secondary/50 dark:text-white/70 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
+              <IconBrandInstagram className="text-secondary/50 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
             }
             title="instagram"
             text="ardi.hp"
@@ -76,7 +73,7 @@ export default function ContactSection() {
           />
           <ContactItem
             icon={
-              <IconBrandGithub className="text-secondary/50 dark:text-white/70 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
+              <IconBrandGithub className="text-secondary/50 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
             }
             title="github"
             text="ardi.hp"
@@ -84,7 +81,7 @@ export default function ContactSection() {
           />
           <ContactItem
             icon={
-              <IconBrandLinkedin className="text-secondary/50 dark:text-white/70 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
+              <IconBrandLinkedin className="text-secondary/50 h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
             }
             title="linkedin"
             text="Ardiansyah Halim Putra"
@@ -93,8 +90,8 @@ export default function ContactSection() {
           <ContactItem
             icon={
               <div className="flex items-center gap-0">
-                <IconLetterCSmall className="text-secondary/50 dark:text-white/70 ml-[-4px] h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
-                <IconLetterVSmall className="text-secondary/50 dark:text-white/70 ml-[-14px] md:ml-[-16px] h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
+                <IconLetterCSmall className="text-secondary/50 ml-[-4px] h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
+                <IconLetterVSmall className="text-secondary/50 ml-[-14px] md:ml-[-16px] h-[20px] w-[20px] md:h-[24px] md:w-[24px]" />
               </div>
             }
             title="resume"
