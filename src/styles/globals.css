@@ -6,60 +6,101 @@
   scroll-behavior: smooth;
 }
 
+:root {
+  color-scheme: light;
+
+  /* Site tokens (uistacks.dev light structure + Classic Minimalist Christmas accents) */
+  --site-bg: #fdfdfd;
+  --site-band: #f3f3f3;
+  --site-card: #ffffff;
+  --site-panel: #f6f6f6;
+  --site-pill: #f2f2f2;
+  --site-pill-active: rgba(31, 77, 58, 0.08);
+  --site-field: rgba(0, 0, 0, 0.03);
+  --site-hairline: rgba(0, 0, 0, 0.06);
+  --site-strong: #151515;
+  --site-label: #333333;
+  --site-text: #3f3f3f;
+  --site-secondary: #666666;
+  --site-muted: #737373;
+  --site-underline: rgba(31, 77, 58, 0.3);
+  --site-wordmark: #f2f2f2;
+  --ascii-ink: #e2e2e2;
+
+  /* Component surface & border tokens */
+  --bg: #ffffff;
+  --canvas: #f4f4f5;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --subtle: #f4f4f5;
+  --track: #e4e4e7;
+  --track-strong: #d4d4d8;
+  --border-soft: rgba(0, 0, 0, 0.08);
+  --edge: rgba(0, 0, 0, 0.06);
+  --fg: #18181b;
+  --fg-muted: #535358;
+  --fg-subtle: #67676c;
+  --inverse: #151515;
+  --inverse-fg: #fdfdfd;
+  --feature: #1f4d3a;
+  --on-feature: #fdfdfd;
+
+  /* Classic Minimalist Christmas accents (Pine Green + Cranberry Red) */
+  --select: #1f4d3a;
+  --select-soft: #edf4f0;
+  --select-text: #1f4d3a;
+  --select-line: rgba(31, 77, 58, 0.2);
+  --series-1: #1f4d3a;
+  --berry: #b91c1c;
+  --berry-soft: #fef2f2;
+  --berry-text: #991b1b;
+  --berry-line: rgba(185, 28, 28, 0.2);
+  --success: #1f4d3a;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --danger-solid: #991b1b;
+
+  /* Radii & shadows */
+  --r-item: 12px;
+  --r-control: 14px;
+  --r-panel: 16px;
+  --r-prompt: 20px;
+  --r-card: 20px;
+  --r-frame: 24px;
+  --shadow-card: 0 0 0 1px var(--site-hairline), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-nav: 0 0 0 1px var(--site-hairline), 0 8px 24px -6px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+
+  /* Existing app & shadcn tokens mapped to Classic Minimalist light theme */
+  --background: var(--site-bg);
+  --polkadot: #e4e4e7;
+  --foreground: 240 6% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 10%;
+  --primary: 155 42% 21%;
+  --primary-foreground: 0 0% 99%;
+  --secondary: 240 5% 96%;
+  --secondary-foreground: 240 6% 10%;
+  --muted: 240 5% 92%;
+  --muted-foreground: 240 3% 34%;
+  --accent: 0 74% 42%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 74% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 155 42% 21%;
+  --radius: 0.75rem;
+}
+
 body {
   background-color: var(--background);
+  color: var(--site-text);
   font-family: var(--font-fredoka);
-  background-image: url("/bg-noise.png");
-  background-repeat: repeat;
-  background-blend-mode: difference;
-  background-size: 100px;
-}
-
-:root {
-  --background: #fdf9eb;
-  --polkadot: #ffe8cb;
-  --foreground: 240 10% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 240 5.9% 10%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 5.9% 10%;
-  --radius: 0.5rem;
-}
-
-.dark {
-  --background: 240 10% 3.9%;
-  --polkadot: rgb(24 24 27);
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
-  --primary-foreground: 240 5.9% 10%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @layer utilities {
@@ -70,92 +111,41 @@ body {
 
 @layer base {
   p {
-    @apply text-secondary dark:text-white;
+    color: var(--site-text);
   }
 }
 
 @layer components {
   .border-style {
-    @apply border-dashed dark:border-solid dark:border-transparent border-secondary/10;
+    @apply border-dashed;
+    border-color: var(--border-soft);
   }
 
   .post-page {
-    @apply prose prose-p:font-bold prose-p:font-manrope !max-w-full prose-figure:!text-white
-    
-    dark:prose-p:text-white/60
-    prose-p:text-secondary/50 
-    prose-p:text-sm 
-    md:prose-p:text-base 
-    prose-p:my-2 
-    prose-p:text-pretty 
-    prose-p:px-6
-    md:prose-p:px-12
-
-    prose-hr:my-4 
-    dark:prose-hr:border-white 
-    prose-hr:border-secondary/40 
-
-    prose-h3:leading-7 
-    md:prose-h3:leading-8 
-    prose-h3:mt-10 
-    md:prose-h3:mt-14 
-    dark:prose-h3:text-white 
-    prose-h3:text-secondary/60 
-    prose-h3:px-6
-    md:prose-h3:px-12
-
-    prose-figure:min-h-[150px]
-    prose-figure:max-w-[600px]
-    prose-figure:mx-6
-    md:prose-figure:mx-12 
-    prose-figure:my-4
-    prose-figure:flex 
-    prose-figure:flex-col 
-    prose-figure:items-center 
-    prose-figure:justify-center
-    prose-figure:gap-1 
-    
-    prose-img:rounded-[8px] 
-    md:prose-img:rounded-[14px] 
-    prose-img:overflow-hidden  
-    prose-img:object-cover
-    prose-img:object-center
-    prose-img:w-full
-    prose-img:h-auto
-    prose-img:min-h-[300px]
-
-    prose-lg 
-
-    dark:prose-blockquote:text-white/90
-    prose-blockquote:text-secondary/60 
-    dark:prose-blockquote:border-white 
-    prose-blockquote:border-secondary/50 
-    prose-blockquote:py-2
-    prose-blockquote:my-5 
-    prose-blockquote:mx-12
-
-    prose-a:text-secondary
-    prose-a:text-sm;
+    @apply prose prose-p:font-bold prose-p:font-manrope !max-w-full prose-p:text-[#3f3f3f] prose-p:text-sm md:prose-p:text-base prose-p:my-2 prose-p:text-pretty prose-p:px-6 md:prose-p:px-12 prose-hr:my-4 prose-hr:border-black/10 prose-h3:leading-7 md:prose-h3:leading-8 prose-h3:mt-10 md:prose-h3:mt-14 prose-h3:text-[#151515] prose-h3:px-6 md:prose-h3:px-12 prose-figure:min-h-[150px] prose-figure:max-w-[600px] prose-figure:mx-6 md:prose-figure:mx-12 prose-figure:my-4 prose-figure:flex prose-figure:flex-col prose-figure:items-center prose-figure:justify-center prose-figure:gap-1 prose-img:rounded-[8px] md:prose-img:rounded-[14px] prose-img:overflow-hidden prose-img:object-cover prose-img:object-center prose-img:w-full prose-img:h-auto prose-img:min-h-[300px] prose-lg prose-blockquote:text-[#535358] prose-blockquote:border-[#b91c1c]/35 prose-blockquote:py-2 prose-blockquote:my-5 prose-blockquote:mx-12 prose-a:text-[#1f4d3a] prose-a:text-sm;
 
     legend {
-      @apply dark:text-white;
-    }
-  }
-
-  .post-page {
-    legend {
-      @apply text-sm text-secondary;
+      color: var(--site-secondary);
+      @apply text-sm;
     }
   }
 
   .scroll-top {
-    @apply fixed flex items-center justify-center bottom-6 md:bottom-12 right-6 md:right-12 h-[45px] w-[45px] rounded-full shadow-inner shadow-secondary/10 dark:shadow-zinc-700 dark:bg-zinc-900/40 bg-secondary/[0.01] hover:bg-secondary/[0.02] cursor-pointer;
+    @apply fixed flex items-center justify-center bottom-6 md:bottom-12 right-6 md:right-12 h-[45px] w-[45px] rounded-full cursor-pointer transition-colors backdrop-blur-md;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: var(--select);
+    border: 1px solid var(--site-hairline);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .scroll-top:hover {
+    background-color: var(--select-soft);
   }
 
   .shadowed-text {
     font-weight: bold;
-    color: rgba(71, 9, 0, 0.3);
-    text-shadow: 3px 3px 2px rgba(71, 9, 0, 0.15);
+    color: rgba(21, 21, 21, 0.3);
+    text-shadow: 3px 3px 2px rgba(21, 21, 21, 0.1);
     line-height: 0.8em;
   }
 }
