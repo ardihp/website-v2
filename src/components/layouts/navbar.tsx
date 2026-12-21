@@ -52,15 +52,15 @@ export default function NavbarSection() {
             />
           </Link>
 
-          <nav className="hidden sm:flex items-center gap-2 md:gap-4 h-full sm:h-auto bg-[#faf6e8] rounded-[12px] p-2 shadow dark:shadow-inner shadow-secondary/15 dark:shadow-zinc-700/80 dark:bg-zinc-900/40">
+          <nav className="hidden sm:flex items-center gap-2 md:gap-4 h-full sm:h-auto bg-white/90 backdrop-blur-md border border-[var(--site-hairline)] rounded-[12px] p-2 shadow-[var(--shadow-nav)]">
             {menuItems.map((item) => (
               <NavbarItem key={item.label} href={item.href} text={item.label} />
             ))}
           </nav>
 
-          <nav className="flex sm:hidden bg-[#faf6e8] rounded-xl p-1.5 shadow dark:shadow-inner shadow-secondary/15 dark:shadow-zinc-700/80 dark:bg-zinc-900/40">
+          <nav className="flex sm:hidden bg-white/90 backdrop-blur-md border border-[var(--site-hairline)] rounded-xl p-1.5 shadow-[var(--shadow-nav)]">
             <div
-              className="p-1.5 duration-200 active:shadow-inner dark:border-zinc-800 border-secondary/20 shadow-secondary/15 dark:shadow-zinc-700/80 dark:bg-zinc-900/40 bg-secondary/[0.01] rounded-lg w-full"
+              className="p-1.5 duration-200 active:shadow-inner border-secondary/20 shadow-secondary/15 bg-secondary/[0.01] rounded-lg w-full"
               onClick={() => setOpenDrawer(true)}
             >
               <IconMenuDeep className="size-5 text-secondary" />
