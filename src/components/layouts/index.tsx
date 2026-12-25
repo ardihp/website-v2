@@ -1,19 +1,65 @@
 "use client";
 
-import React, { ReactNode, useEffect } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 import NavbarSection from "./navbar";
 import FooterSection from "./footer";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { usePathname } from "next/navigation";
 import SnowDots from "../SnowDots";
 import FairyLights from "../FairyLights";
-import { Mascot } from "../mascot";
+import { Mascot, type MascotAnnouncement } from "../mascot";
+
+const PAGE_ANNOUNCEMENTS: Record<string, Omit<MascotAnnouncement, "id">> = {
+  "/": {
+    reaction: "delighted",
+    text: "Hai! Nice to meet you",
+  },
+  "/about": {
+    reaction: "bashful",
+    text: "A little story about me ^^",
+  },
+  "/works": {
+    reaction: "sparkle",
+    text: "Stuff I've built & shipped!",
+  },
+  "/posts": {
+    reaction: "delighted",
+    text: "Notes & reflections I wrote",
+  },
+  "/posts/[slug]": {
+    reaction: "heart",
+    text: "Hope you enjoy reading this!",
+  },
+  "/not-found": {
+    reaction: "surprised",
+    text: "Oops, how did we get here?",
+  },
+};
+
+function getRouteKey(pathname: string): string {
+  if (pathname in PAGE_ANNOUNCEMENTS) {
+    return pathname;
+  }
+  if (pathname.startsWith("/posts/")) {
+    return "/posts/[slug]";
+  }
+  return "/not-found";
+}
 
 export default function LayoutSection({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [announcement, setAnnouncement] = useState<MascotAnnouncement | null>(
+    null,
+  );
 
   useEffect(() => {
     window.scroll({ top: 0, behavior: "smooth" });
+
+    const routeKey = getRouteKey(pathname);
+    const config = PAGE_ANNOUNCEMENTS[routeKey];
+    if (config) {
+      setAnnouncement({ id: routeKey, ...config });
+    }
   }, [pathname]);
 
   return (
@@ -37,13 +83,14 @@ export default function LayoutSection({ children }: { children: ReactNode }) {
         <FooterSection />
       </div>
 
-      <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-30 drop-shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-30 drop-shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
         <Mascot
           directions="/mascots/me-directions.webp"
           reactions="/mascots/me-reactions.webp"
           size={84}
           className="!h-[64px] !w-[64px] md:!h-[84px] md:!w-[84px]"
           label="Ardi"
+          announcement={announcement}
         />
       </div>
     </div>
