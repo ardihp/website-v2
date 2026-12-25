@@ -1,17 +1,16 @@
 "use client";
 
 import React, { ReactNode, useEffect, useState } from "react";
-import FooterTechItem from "./components/footer-tech-item";
 import {
   IconArrowUpRight,
   IconBrandGithub,
-  IconBrandGmail,
   IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandSpotify,
   IconLetterCSmall,
   IconLetterVSmall,
   IconLink,
+  IconMoodSadDizzy,
   IconSparkles,
 } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
@@ -90,7 +89,7 @@ export default function FooterSection() {
                       className="size-full object-cover"
                     />
                   ) : (
-                    <IconBrandSpotify className="size-6 text-secondary/30" />
+                    <IconMoodSadDizzy className="size-6 text-secondary/30" />
                   )}
                 </div>
               )}
