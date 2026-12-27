@@ -131,7 +131,7 @@ body {
   }
 
   .scroll-top {
-    @apply fixed flex items-center justify-center bottom-6 md:bottom-12 right-6 md:right-12 h-[45px] w-[45px] rounded-full cursor-pointer transition-colors backdrop-blur-md;
+    @apply fixed flex items-center justify-center bottom-6 md:bottom-32 right-6 md:right-12 h-[45px] w-[45px] rounded-full cursor-pointer transition-colors backdrop-blur-md z-20;
     background-color: rgba(255, 255, 255, 0.85);
     color: var(--select);
     border: 1px solid var(--site-hairline);
