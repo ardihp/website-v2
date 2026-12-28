@@ -73,17 +73,7 @@ export default function WorkItem({
             fill
             alt={work.company}
             className="object-cover object-top rounded-t-lg p-1"
-            quality={80}
-            onLoad={() => setTimeout(() => setIsLoaded(true), 1000)}
           />
-
-          <div className="absolute top-0 p-1 w-full h-full">
-            <div
-              className={cn(
-                `${isLoaded ? "backdrop-blur-0" : "backdrop-blur-xl"} rounded-t duration-500 w-full h-full bg-white/5`,
-              )}
-            />
-          </div>
 
           {work.live && (
             <Link

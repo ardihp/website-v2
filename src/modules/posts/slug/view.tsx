@@ -179,7 +179,7 @@ export default function PostBySlugView({
             <MDXRemote {...mdxSource} components={mdxComponents} lazy={true} />
           </div>
 
-          <div className="hidden lg:block w-full max-w-[320px] h-full sticky top-20">
+          <div className="hidden lg:block w-full max-w-[320px] h-full sticky top-28">
             <article className="gap-4 mt-6 border-2 border-dashed border-secondary/20 rounded-[20px] p-6 pt-8 relative shadow-inner shadow-secondary/10">
               <div className="absolute top-[-28px] left-[26px] w-fit p-2 px-3 bg-primary">
                 <div className="p-3 rounded-[8px] w-fit h-fit shadow-inner shadow-secondary/10 bg-secondary/[0.2]">

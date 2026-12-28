@@ -82,8 +82,10 @@ export default function LayoutSection({ children }: { children: ReactNode }) {
       <div className="relative z-10">
         <FooterSection />
       </div>
+      {/* Space for the mobile bottom bar */}
+      <div aria-hidden className="sm:hidden h-24" />
 
-      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-30 drop-shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+      <div className="fixed bottom-24 right-4 sm:bottom-4 md:bottom-6 md:right-6 z-30 drop-shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
         <Mascot
           directions="/mascots/me-directions.webp"
           reactions="/mascots/me-reactions.webp"
