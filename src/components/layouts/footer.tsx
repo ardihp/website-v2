@@ -81,13 +81,20 @@ export default function FooterSection() {
               ) : (
                 <div className="size-16 rounded-xl overflow-hidden border border-black/[0.06] bg-secondary/5 shrink-0 flex items-center justify-center">
                   {song?.albumImageUrl ? (
-                    <Image
-                      src={song.albumImageUrl}
-                      width={64}
-                      height={64}
-                      alt={song.album || song.title || "Album cover"}
-                      className="size-full object-cover"
-                    />
+                    <Link
+                      href={song.songUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Image
+                        src={song.albumImageUrl}
+                        width={64}
+                        height={64}
+                        alt={song.album || song.title || "Album cover"}
+                        className="size-full object-cover grayscale"
+                        title={`${song?.title} - ${song?.artist}`}
+                      />
+                    </Link>
                   ) : (
                     <IconMoodSadDizzy className="size-6 text-secondary/30" />
                   )}
