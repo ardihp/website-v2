@@ -29,9 +29,6 @@ export const menuItems = [
 const glass =
   "bg-white/70 backdrop-blur-xl border border-[var(--site-hairline)] shadow-[var(--shadow-nav)]";
 
-const tooltipClassName =
-  "rounded-lg bg-secondary px-3 py-1.5 text-xs font-medium text-primary shadow-md";
-
 export default function NavbarSection() {
   const pathname = usePathname();
 
@@ -70,10 +67,15 @@ export default function NavbarSection() {
                     </TooltipTrigger>
                     <TooltipContent
                       side="right"
-                      sideOffset={12}
-                      className={tooltipClassName}
+                      sideOffset={24}
+                      className="nav-tooltip shadow-[0_1px_2px_rgba(31,77,58,0.25),0_4px_10px_rgba(31,77,58,0.15)] p-1 rounded-xl bg-white"
                     >
-                      {label}
+                      <div className="relative px-4 py-1.5 md:py-2 rounded-lg w-fit h-fit bg-secondary/30">
+                        <div className="absolute bottom-[5px] right-[5px] border-b-[2px] border-r-[2px] size-1.5 rounded-br border-primary" />
+                        <p className="text-primary text-sm font-semibold">
+                          {label}
+                        </p>
+                      </div>
                     </TooltipContent>
                   </Tooltip>
                 );

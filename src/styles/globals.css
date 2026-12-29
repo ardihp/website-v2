@@ -96,23 +96,62 @@
   --radius: 0.75rem;
 }
 
+* {
+  cursor: var(--cursor-custom);
+}
+
 body {
   background-color: var(--background);
   color: var(--site-text);
   font-family: var(--font-bricolage);
-  cursor: var(--cursor-custom);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a,
-button:not(:disabled),
-[role="button"],
-summary,
-.cursor-pointer:not(.cursor-not-allowed),
-.cursor-default,
-.scroll-top {
-  cursor: var(--cursor-custom) !important;
+@keyframes nav-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.86) rotate(-4deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes nav-tooltip-out {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.9) rotate(-10deg);
+  }
+}
+
+.nav-tooltip {
+  transform-origin: left center;
+}
+
+.nav-tooltip[data-state="delayed-open"],
+.nav-tooltip[data-state="instant-open"] {
+  animation: nav-tooltip-in 260ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.nav-tooltip[data-state="closed"] {
+  animation: nav-tooltip-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav-tooltip[data-state="delayed-open"],
+  .nav-tooltip[data-state="instant-open"],
+  .nav-tooltip[data-state="closed"] {
+    animation: none;
+  }
 }
 
 @layer utilities {
