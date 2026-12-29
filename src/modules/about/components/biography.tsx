@@ -7,7 +7,7 @@ import StickerSection from "@/components/layouts/components/sticker-section";
 export default function BiographySection() {
   return (
     <article className="flex flex-col items-center gap-4 mt-10 md:mt-12 border-2 border-dashed border-secondary/20 rounded-[20px] md:rounded-[32px] relative shadow-inner shadow-secondary/10">
-      <section className="absolute top-[-36px] md:top-[-46px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
+      <section className="absolute z-20 top-[-36px] md:top-[-46px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
         <StickerSection text="Biography" />
       </section>
 
