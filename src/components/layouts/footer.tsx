@@ -78,9 +78,9 @@ export default function FooterSection() {
             <div className="w-full flex items-start justify-between gap-2">
               {loadingSong ? (
                 <Skeleton className="size-16 rounded-xl shrink-0" />
-              ) : (
-                <div className="size-16 rounded-xl overflow-hidden border border-black/[0.06] bg-secondary/5 shrink-0 flex items-center justify-center">
-                  {song?.albumImageUrl ? (
+              ) : song?.albumImageUrl ? (
+                <div className="shadow-[0_1px_2px_rgba(31,77,58,0.25),0_4px_10px_rgba(31,77,58,0.15)] p-1.5 rounded-2xl -rotate-2 hover:rotate-0 hover:-translate-y-0.5 duration-300">
+                  <div className="relative rounded-[6px] md:rounded-[12px] w-fit h-fit bg-secondary/30 overflow-hidden">
                     <Link
                       href={song.songUrl}
                       target="_blank"
@@ -88,16 +88,19 @@ export default function FooterSection() {
                     >
                       <Image
                         src={song.albumImageUrl}
-                        width={64}
-                        height={64}
+                        width={52}
+                        height={52}
                         alt={song.album || song.title || "Album cover"}
-                        className="size-full object-cover grayscale"
+                        className="size-full object-cover grayscale hover:grayscale-0 duration-300"
                         title={`${song?.title} - ${song?.artist}`}
                       />
                     </Link>
-                  ) : (
-                    <IconMoodSadDizzy className="size-6 text-secondary/30" />
-                  )}
+                    <div className="absolute top-1.5 left-1.5 border-t-[3px] border-l-[3px] size-2.5 rounded-tl-md border-primary" />
+                  </div>
+                </div>
+              ) : (
+                <div className="size-16 rounded-xl overflow-hidden border border-black/[0.06] bg-secondary/5 shrink-0 flex items-center justify-center">
+                  <IconMoodSadDizzy className="size-6 text-secondary/30" />
                 </div>
               )}
 
@@ -138,7 +141,7 @@ export default function FooterSection() {
                   </DelayedItem>
 
                   <DelayedItem start="bottom" end="top" delay={0.4}>
-                    <p className="font-manrope font-bold text-xs text-secondary/45 capitalize truncate">
+                    <p className="font-plusJakarta font-bold text-xs text-secondary/45 capitalize truncate">
                       {song?.artist || "Spotify"}
                     </p>
                   </DelayedItem>
@@ -149,15 +152,17 @@ export default function FooterSection() {
 
           {/* Link pages */}
           <div className="col-span-4 lg:col-span-3 lg:border-2 border-secondary/20 border-dashed lg:border-t-0 flex gap-12 items-center justify-center h-20">
-            {menuItems.map((link) => (
-              <Link
-                href={link.href}
-                key={link.label}
-                className="text-sm font-medium text-secondary/40 hover:text-secondary duration-200"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {menuItems
+              .filter((link) => link.label !== "Home")
+              .map((link) => (
+                <Link
+                  href={link.href}
+                  key={link.label}
+                  className="text-xs font-semibold text-secondary/50 hover:text-secondary duration-200"
+                >
+                  {link.label}
+                </Link>
+              ))}
           </div>
 
           {/* Availability / Quick CTA */}
@@ -218,14 +223,14 @@ export default function FooterSection() {
 
           {/* Made with */}
           <div className="col-span-2 lg:border-r-2 border-secondary/20 border-dashed hidden lg:flex flex-col items-center justify-center h-20">
-            <p className="text-secondary/40 font-medium text-sm">
+            <p className="text-secondary/60 font-semibold text-xs">
               Made with ❤️ & 🥴
             </p>
           </div>
 
           {/* Copyright */}
           <div className="col-span-4 lg:col-span-2 flex items-center justify-center h-20">
-            <p className="text-secondary/40 font-medium text-sm">
+            <p className="text-secondary/60 font-semibold text-xs">
               Copyright © {new Date().getFullYear()}
             </p>
           </div>
