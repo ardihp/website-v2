@@ -69,7 +69,7 @@ export default function FooterSection() {
       >
         <div className="w-full grid grid-cols-[repeat(4,1fr)] lg:grid-cols-[repeat(8,1fr)] border-2 border-secondary/20 border-dashed rounded-3xl shadow-inner overflow-hidden">
           {/* Spotify */}
-          <div className="col-span-4 lg:col-span-2 lg:row-span-3 border-b-2 lg:border-b-0 border-secondary/20 border-dashed flex flex-col justify-between gap-4 p-5 relative overflow-hidden">
+          <div className="col-span-4 lg:col-span-2 lg:row-span-2 border-b-2 lg:border-b-0 border-secondary/20 border-dashed flex flex-col justify-between gap-4 p-5 relative overflow-hidden">
             <IconBrandSpotify
               aria-hidden="true"
               className="pointer-events-none size-16 absolute -bottom-4 -right-4 rotate-[20deg] text-secondary/5"
@@ -91,7 +91,7 @@ export default function FooterSection() {
                         width={52}
                         height={52}
                         alt={song.album || song.title || "Album cover"}
-                        className="size-full object-cover grayscale hover:grayscale-0 duration-300"
+                        className="object-cover grayscale hover:grayscale-0 duration-300"
                         title={`${song?.title} - ${song?.artist}`}
                       />
                     </Link>
