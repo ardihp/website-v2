@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fredoka, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import LayoutSection from "@/components/layouts";
 import "@/styles/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -7,18 +7,18 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const fredoka = Fredoka({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-fredoka",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-bricolage",
 });
 
-const manrope = Manrope({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
   weight: ["200", "300", "400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
+  variable: "--font-plusJakarta",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ardihp.vercel.app";
@@ -87,7 +87,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${fredoka.variable} antialiased`}>
+      <body
+        className={`${plusJakarta.variable} ${bricolage.variable} antialiased`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

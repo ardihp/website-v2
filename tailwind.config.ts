@@ -18,8 +18,8 @@ const config = {
       },
     },
     fontFamily: {
-      fredoka: ["var(--font-fredoka)"],
-      manrope: ["var(--font-manrope)"],
+      bricolage: ["var(--font-bricolage)"],
+      plusJakarta: ["var(--font-plusJakarta)"],
     },
     extend: {
       colors: {
