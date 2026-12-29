@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import React from "react";
 import NavbarItem from "./components/navbar-item";
 import Link from "next/link";
@@ -18,6 +17,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import MobileBottomBar from "./components/mobile-bottom-bar";
 
 export const menuItems = [
   { label: "Home", href: "/", icon: HomeStickerIcon },
@@ -26,7 +26,7 @@ export const menuItems = [
   { label: "About", href: "/about", icon: SmileStickerIcon },
 ];
 
-const glass =
+export const glass =
   "bg-white/70 backdrop-blur-xl border border-[var(--site-hairline)] shadow-[var(--shadow-nav)]";
 
 export default function NavbarSection() {
@@ -110,34 +110,7 @@ export default function NavbarSection() {
       <div aria-hidden className="sm:hidden h-6" />
 
       {/* Mobile: bottom bar */}
-      <nav
-        aria-label="Main"
-        className={cn(
-          "sm:hidden fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex items-center justify-around rounded-full p-1.5",
-          glass,
-        )}
-      >
-        {menuItems.map(({ label, href, icon: Icon }) => {
-          const active =
-            href === "/" ? pathname === "/" : pathname.startsWith(href);
-          return (
-            <Link
-              key={label}
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[11px] font-medium text-secondary duration-200",
-                active
-                  ? "bg-secondary/[0.06] shadow-inner opacity-100"
-                  : "opacity-80 active:opacity-100",
-              )}
-            >
-              <Icon className="size-6" />
-              {label}
-            </Link>
-          );
-        })}
-      </nav>
+      <MobileBottomBar />
     </>
   );
 }
