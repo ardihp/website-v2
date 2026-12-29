@@ -42,7 +42,7 @@ function ContactItem({ icon, text, title, link }: ContactItemProps) {
 export default function ContactSection() {
   return (
     <article className="gap-4 border-2 border-dashed border-secondary/20 rounded-[20px] md:rounded-[32px] relative shadow-inner shadow-secondary/10">
-      <section className="absolute z-20 top-[-26px] md:top-[-46px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
+      <section className="absolute z-20 top-[-36px] md:top-[-46px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
         <StickerSection text="Contacts" />
       </section>
 
