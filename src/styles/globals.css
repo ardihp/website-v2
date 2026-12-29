@@ -70,6 +70,7 @@
   --shadow-card: 0 0 0 1px var(--site-hairline), 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-nav: 0 0 0 1px var(--site-hairline), 0 8px 24px -6px rgba(0, 0, 0, 0.08),
     0 2px 6px rgba(0, 0, 0, 0.04);
+  --cursor-custom: url("/icons/cursor.svg") 5 5, auto;
 
   /* Existing app & shadcn tokens mapped to Classic Minimalist light theme */
   --background: var(--site-bg);
@@ -98,9 +99,20 @@
 body {
   background-color: var(--background);
   color: var(--site-text);
-  font-family: var(--font-fredoka);
+  font-family: var(--font-bricolage);
+  cursor: var(--cursor-custom);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button:not(:disabled),
+[role="button"],
+summary,
+.cursor-pointer:not(.cursor-not-allowed),
+.cursor-default,
+.scroll-top {
+  cursor: var(--cursor-custom) !important;
 }
 
 @layer utilities {
@@ -122,7 +134,7 @@ body {
   }
 
   .post-page {
-    @apply prose prose-p:font-bold prose-p:font-manrope !max-w-full prose-p:text-[#3f3f3f] prose-p:text-sm md:prose-p:text-base prose-p:my-2 prose-p:text-pretty prose-p:px-6 md:prose-p:px-12 prose-hr:my-4 prose-hr:border-black/10 prose-h3:leading-7 md:prose-h3:leading-8 prose-h3:mt-10 md:prose-h3:mt-14 prose-h3:text-[#151515] prose-h3:px-6 md:prose-h3:px-12 prose-figure:min-h-[150px] prose-figure:max-w-[600px] prose-figure:mx-6 md:prose-figure:mx-12 prose-figure:my-4 prose-figure:flex prose-figure:flex-col prose-figure:items-center prose-figure:justify-center prose-figure:gap-1 prose-img:rounded-[8px] md:prose-img:rounded-[14px] prose-img:overflow-hidden prose-img:object-cover prose-img:object-center prose-img:w-full prose-img:h-auto prose-img:min-h-[300px] prose-lg prose-blockquote:text-[#535358] prose-blockquote:border-[#b91c1c]/35 prose-blockquote:py-2 prose-blockquote:my-5 prose-blockquote:mx-12 prose-a:text-[#1f4d3a] prose-a:text-sm;
+    @apply prose prose-p:font-bold prose-p:font-plusJakarta !max-w-full prose-p:text-[#3f3f3f] prose-p:text-sm md:prose-p:text-base prose-p:my-2 prose-p:text-pretty prose-p:px-6 md:prose-p:px-12 prose-hr:my-4 prose-hr:border-black/10 prose-h3:leading-7 md:prose-h3:leading-8 prose-h3:mt-10 md:prose-h3:mt-14 prose-h3:text-[#151515] prose-h3:px-6 md:prose-h3:px-12 prose-figure:min-h-[150px] prose-figure:max-w-[600px] prose-figure:mx-6 md:prose-figure:mx-12 prose-figure:my-4 prose-figure:flex prose-figure:flex-col prose-figure:items-center prose-figure:justify-center prose-figure:gap-1 prose-img:rounded-[8px] md:prose-img:rounded-[14px] prose-img:overflow-hidden prose-img:object-cover prose-img:object-center prose-img:w-full prose-img:h-auto prose-img:min-h-[300px] prose-lg prose-blockquote:text-[#535358] prose-blockquote:border-[#b91c1c]/35 prose-blockquote:py-2 prose-blockquote:my-5 prose-blockquote:mx-12 prose-a:text-[#1f4d3a] prose-a:text-sm;
 
     legend {
       color: var(--site-secondary);
