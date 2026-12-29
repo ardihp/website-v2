@@ -1,33 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import { buildSrc, IKImageProps, Image } from "@imagekit/next";
-import { cn } from "@/lib/utils";
+import { IKImageProps, Image } from "@imagekit/next";
 
 const urlEndpoint = process.env.NEXT_PUBLIC_URL_ENDPOINT;
 
 export default function ImageKit(props: IKImageProps) {
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-
   return (
     <>
-      <Image
-        urlEndpoint={urlEndpoint}
-        loading="lazy"
-        onLoad={() => setTimeout(() => setIsLoaded(true), 1000)}
-        {...props}
-      />
-      <div
-        className={cn(
-          `${isLoaded ? "backdrop-blur-0" : "backdrop-blur-lg"} duration-500 w-full h-full bg-white/5`,
-        )}
-      />
-      <div
-        className={cn(
-          `w-full h-full absolute top-0 duration-700`,
-          isLoaded ? "bg-black/30" : "bg-transparent",
-        )}
-      />
+      <Image urlEndpoint={urlEndpoint} loading="lazy" {...props} />
+      <div className="w-full h-full absolute top-0 duration-700 bg-black/30" />
     </>
   );
 }

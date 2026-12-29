@@ -47,7 +47,7 @@ export default function WorkItem({
               {work.company}
             </p>
 
-            <p className="font-manrope font-bold text-xs text-secondary/40 leading-[1.2rem] text-pretty">
+            <p className="font-plusJakarta font-bold text-xs text-secondary/40 leading-[1.2rem] text-pretty">
               {work.desc}
             </p>
           </div>
@@ -58,7 +58,7 @@ export default function WorkItem({
                 key={key}
                 className="flex items-center justify-center px-2 py-1 bg-primary/5 backdrop-blur-sm border border-dashed border-secondary/20 rounded-full"
               >
-                <p className="font-manrope font-bold text-xs text-secondary/70">
+                <p className="font-plusJakarta font-bold text-xs text-secondary/70">
                   {item}
                 </p>
               </div>

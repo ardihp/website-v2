@@ -193,7 +193,7 @@ export default function PostsView({ posts, searchQuery }: PostsViewProps) {
                   inputFocused ? "opacity-0" : "opacity-100",
                 )}
               >
-                <p className="text-[10px] font-manrope font-black text-secondary/70">
+                <p className="text-[10px] font-plusJakarta font-black text-secondary/70">
                   Ctrl + K
                 </p>
               </div>
@@ -222,7 +222,7 @@ export default function PostsView({ posts, searchQuery }: PostsViewProps) {
                 >
                   <p
                     className={cn(
-                      "font-manrope font-black text-xs duration-200",
+                      "font-plusJakarta font-black text-xs duration-200",
                       selectedTags.includes(tag)
                         ? "text-white"
                         : "text-secondary/70",
@@ -252,13 +252,13 @@ export default function PostsView({ posts, searchQuery }: PostsViewProps) {
               <p className="font-semibold text-secondary/70 leading-none">
                 No posts found
               </p>
-              <p className="text-xs font-semibold font-manrope text-secondary/60">
+              <p className="text-xs font-semibold font-plusJakarta text-secondary/60">
                 Your search {`"${debouncedKeyword}"`} did not match any posts.
               </p>
             </div>
 
             <button
-              className="font-bold cursor-pointer font-manrope text-xs py-1.5 px-3 rounded-lg bg-secondary/10 border border-secondary/15 text-secondary/80"
+              className="font-bold cursor-pointer font-plusJakarta text-xs py-1.5 px-3 rounded-lg bg-secondary/10 border border-secondary/15 text-secondary/80"
               onClick={handleClearSearch}
             >
               Clear search

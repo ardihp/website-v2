@@ -36,10 +36,10 @@ export default function PostItem({ post }: PostItemsProps) {
           </div>
 
           <div className="flex flex-col gap-2 p-3 bg-primary/5 backdrop-blur-sm border border-primary/10 rounded-[16px]">
-            <p className="font-fredoka text-lg font-medium leading-5 text-pretty line-clamp-2 text-primary">
+            <p className="font-bricolage text-lg font-medium leading-5 text-pretty line-clamp-2 text-primary">
               {post.body.title}
             </p>
-            <p className="font-manrope text-xs font-medium text-pretty line-clamp-2 text-primary/90">
+            <p className="font-plusJakarta text-xs font-medium text-pretty line-clamp-2 text-primary/90">
               {post.body.abstract}
             </p>
           </div>

@@ -1,9 +1,18 @@
+import StickerSection from "@/components/layouts/components/sticker-section";
 import React from "react";
 
 const SPARKLE_PATH =
   "M12 0C13.2 7.6 16.4 10.8 24 12C16.4 13.2 13.2 16.4 12 24C10.8 16.4 7.6 13.2 0 12C7.6 10.8 10.8 7.6 12 0Z";
 
-function Sparkle({ className, delay, duration }: { className: string; delay: string; duration: string }) {
+function Sparkle({
+  className,
+  delay,
+  duration,
+}: {
+  className: string;
+  delay: string;
+  duration: string;
+}) {
   return (
     <svg
       aria-hidden="true"
@@ -20,12 +29,8 @@ function Sparkle({ className, delay, duration }: { className: string; delay: str
 export default function IntroductionSection() {
   return (
     <article className="flex flex-col items-center gap-4 mt-10 md:mt-12 border-2 border-dashed border-secondary/20 rounded-[20px] md:rounded-[32px] p-6 pt-10 md:p-10 md:pt-14 lg:p-16 lg:pt-20 relative shadow-inner shadow-secondary/10">
-      <div className="absolute top-[-28px] md:top-[-40px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
-        <div className="p-3 md:p-4 rounded-[8px] md:rounded-[14px] w-fit h-fit shadow-inner shadow-secondary/10 bg-secondary/[0.2]">
-          <p className="shadowed-text text-primary text-[16px] md:text-[20px] font-[600]">
-            Introduction
-          </p>
-        </div>
+      <div className="absolute top-[-34px] md:top-[-46px] left-[26px] md:left-[32px] lg:left-[54px] w-fit md:w-auto p-2 md:p-4 px-3 md:px-6 bg-primary">
+        <StickerSection text="Introduction" />
       </div>
 
       <section className="w-full flex flex-col sm:flex-row sm:items-end gap-3">

@@ -30,7 +30,7 @@ export default function FooterTechItem({
         sideOffset={5}
         className="bg-primary/20 backdrop-blur-md border border-secondary/20"
       >
-        <p className="font-fredoka text-[12px] font-medium text-secondary">
+        <p className="font-bricolage text-[12px] font-medium text-secondary">
           {title}
         </p>
       </TooltipContent>

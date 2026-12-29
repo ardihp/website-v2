@@ -29,10 +29,10 @@ export default function HorizontalPostItem({ post }: HorizontalPostItemProps) {
           </div>
 
           <div className="flex flex-col gap-2 md:gap-1">
-            <p className="font-fredoka text-lg font-medium leading-5 md:leading-6 text-pretty line-clamp-2 text-secondary/60">
+            <p className="font-bricolage text-lg font-medium leading-5 md:leading-6 text-pretty line-clamp-2 text-secondary/60">
               {post.body.title}
             </p>
-            <p className="font-manrope text-xs font-bold text-pretty line-clamp-2 text-secondary/40">
+            <p className="font-plusJakarta text-xs font-bold text-pretty line-clamp-2 text-secondary/40">
               {post.body.abstract}
             </p>
           </div>
@@ -42,10 +42,7 @@ export default function HorizontalPostItem({ post }: HorizontalPostItemProps) {
               Read More
             </p>
             <div className="flex items-center mt-[2px]">
-              <IconArrowNarrowRight
-                size={20}
-                className="text-secondary/70"
-              />
+              <IconArrowNarrowRight size={20} className="text-secondary/70" />
               <IconChevronRight
                 size={12}
                 className="text-secondary/70 stroke-[4px] relative -left-1 opacity-0 group-hover:opacity-100 duration-200 delay-200 group-hover:delay-0"

@@ -129,7 +129,7 @@ export default function PostBySlugView({
               <h1 className="font-[600] text-[30px] sm:text-[36px] md:text-[48px] leading-none text-secondary/70 text-balance">
                 {post.body.title}
               </h1>
-              <p className="font-manrope font-bold text-secondary/50">
+              <p className="font-plusJakarta font-bold text-secondary/50">
                 {post.body.abstract}
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function PostBySlugView({
               <div className="flex flex-col gap-[2px]">
                 <p className="text-secondary/50 font-medium text-xs">Author</p>
 
-                <p className="font-manrope text-sm font-black text-secondary/70">
+                <p className="font-plusJakarta text-sm font-black text-secondary/70">
                   Ardiansyah Halim Putra
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function PostBySlugView({
                   Posted On
                 </p>
 
-                <p className="font-manrope text-sm font-black text-secondary/70">
+                <p className="font-plusJakarta text-sm font-black text-secondary/70">
                   {dayjs(post.body.publishedOn).format("DD MMMM, YYYY")}
                 </p>
               </div>
@@ -166,7 +166,7 @@ export default function PostBySlugView({
                   Reading Time
                 </p>
 
-                <p className="font-manrope text-sm font-black text-secondary/70">
+                <p className="font-plusJakarta text-sm font-black text-secondary/70">
                   {readingTime} min{readingTime > 1 && "s"}
                 </p>
               </div>
@@ -194,7 +194,7 @@ export default function PostBySlugView({
                   <p
                     key={key}
                     className={cn(
-                      "font-manrope font-bold text-sm text-secondary/20 text-pretty duration-200 cursor-pointer hover:text-secondary/70",
+                      "font-plusJakarta font-bold text-sm text-secondary/20 text-pretty duration-200 cursor-pointer hover:text-secondary/70",
                       currentActive === key && "text-secondary/70",
                     )}
                     onClick={() =>
