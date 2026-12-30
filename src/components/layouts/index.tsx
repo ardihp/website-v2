@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import SnowDots from "../SnowDots";
 import FairyLights from "../FairyLights";
 import { Mascot, type MascotAnnouncement } from "../mascot";
+import { isViewTransitionPending } from "@/lib/view-transition";
 
 const PAGE_ANNOUNCEMENTS: Record<string, Omit<MascotAnnouncement, "id">> = {
   "/": {
@@ -53,7 +54,9 @@ export default function LayoutSection({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    window.scroll({ top: 0, behavior: "smooth" });
+    if (!isViewTransitionPending()) {
+      window.scroll({ top: 0, behavior: "smooth" });
+    }
 
     const routeKey = getRouteKey(pathname);
     const config = PAGE_ANNOUNCEMENTS[routeKey];

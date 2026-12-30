@@ -2,11 +2,16 @@
 
 import ImageKit from "@/components/layouts/components/imagekit";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PostItemProps } from "../view";
 import dayjs from "dayjs";
 import { cn } from "@/lib/utils";
+import {
+  navigateWithPostTransition,
+  shouldInterceptClick,
+} from "@/lib/view-transition";
 
 interface PostItemsProps {
   post: PostItemProps;
@@ -14,14 +19,24 @@ interface PostItemsProps {
 }
 
 export default function PostItem({ post, index = 0 }: PostItemsProps) {
+  const router = useRouter();
+  const thumbRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const tilt = index % 2 === 0 ? -1.4 : 1.4;
   const hoverTilt = index % 2 === 0 ? -0.6 : 0.6;
+  const href = `/posts/${post.slug}`;
+
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!shouldInterceptClick(event)) return;
+    event.preventDefault();
+    navigateWithPostTransition(thumbRef.current, () => router.push(href));
+  };
 
   return (
     <Link
-      href={`/posts/${post.slug}`}
+      href={href}
+      onClick={handleClick}
       scroll
       passHref
       className="group block h-full"
@@ -52,13 +67,19 @@ export default function PostItem({ post, index = 0 }: PostItemsProps) {
           shouldReduceMotion ? undefined : { y: -6, rotate: hoverTilt }
         }
         whileTap={shouldReduceMotion ? undefined : { y: -1, scale: 0.985 }}
-        onHoverStart={() => setIsHovered(true)}
+        onHoverStart={() => {
+          setIsHovered(true);
+          router.prefetch(href);
+        }}
         onHoverEnd={() => setIsHovered(false)}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ type: "spring", stiffness: 320, damping: 24 }}
         className="flex flex-col items-center gap-2 h-full w-full p-4 rounded-[32px] shadow-inner shadow-secondary/10 bg-secondary/[0.01] relative transition-shadow duration-500 hover:shadow-[0_1px_2px_rgba(31,77,58,0.25),0_4px_10px_rgba(31,77,58,0.15)]"
       >
-        <div className="relative h-[280px] md:h-[320px] w-full rounded-[20px] overflow-hidden">
+        <div
+          ref={thumbRef}
+          className="relative h-[280px] md:h-[320px] w-full rounded-[20px] overflow-hidden"
+        >
           <ImageKit
             src={post.body.thumbnail}
             alt="Blog Cover Image"

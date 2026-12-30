@@ -15,6 +15,7 @@ import { useScrollspy } from "@/hooks/use-scrollspy";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "next/navigation";
 import readTime from "@/lib/read-time";
+import { finishViewTransition } from "@/lib/view-transition";
 import dynamic from "next/dynamic";
 
 const ArrowToTop = dynamic(() => import("../components/arrow-to-top"));
@@ -50,6 +51,10 @@ export default function PostBySlugView({
   const [currentActive] = useScrollspy(spyProps.elements, spyProps.options);
   const router = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => {
+    finishViewTransition();
+  }, [slug]);
 
   const tableContents =
     post.content.split("\n").filter((line: string) => line.startsWith("#")) ||
@@ -133,12 +138,16 @@ export default function PostBySlugView({
                 {post.body.abstract}
               </p>
             </div>
-            <div className="relative h-[280px] md:h-[440px] w-full rounded-lg overflow-hidden my-6">
+            <div
+              style={{ viewTransitionName: "post-cover" }}
+              className="relative h-[280px] md:h-[440px] w-full rounded-lg overflow-hidden my-6"
+            >
               <ImageKit
                 src={post.body.thumbnail}
                 alt="Blog Thumbnail Image"
                 className="object-cover object-center w-full"
                 sizes="1280px"
+                loading="eager"
                 fill
               />
             </div>

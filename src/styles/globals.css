@@ -97,7 +97,7 @@
 }
 
 * {
-  cursor: var(--cursor-custom);
+  cursor: var(--cursor-custom) !important;
 }
 
 body {
@@ -154,6 +154,50 @@ body {
   }
 }
 
+@keyframes post-cover-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-group(post-cover) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: clip;
+  border-radius: 14px;
+}
+
+::view-transition-image-pair(post-cover) {
+  isolation: isolate;
+}
+
+::view-transition-old(post-cover),
+::view-transition-new(post-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(post-cover) {
+  animation: none;
+  opacity: 1;
+}
+
+::view-transition-new(post-cover) {
+  animation: post-cover-reveal 260ms ease-out both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: ease-out;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -182,7 +226,7 @@ body {
   }
 
   .scroll-top {
-    @apply fixed flex items-center justify-center bottom-6 md:bottom-32 right-6 md:right-12 h-[45px] w-[45px] rounded-full cursor-pointer transition-colors backdrop-blur-md z-20;
+    @apply fixed flex items-center justify-center bottom-6 md:bottom-32 right-6 md:right-12 h-[45px] w-[45px] rounded-full transition-colors backdrop-blur-md z-20;
     background-color: rgba(255, 255, 255, 0.85);
     color: var(--select);
     border: 1px solid var(--site-hairline);
