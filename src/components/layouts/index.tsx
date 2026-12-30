@@ -5,7 +5,6 @@ import NavbarSection from "./navbar";
 import FooterSection from "./footer";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { usePathname } from "next/navigation";
-import SnowDots from "../SnowDots";
 import FairyLights from "../FairyLights";
 import { Mascot, type MascotAnnouncement } from "../mascot";
 import { isViewTransitionPending } from "@/lib/view-transition";
@@ -67,7 +66,6 @@ export default function LayoutSection({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex flex-col min-h-screen">
-      <SnowDots />
       <FairyLights />
 
       <div className="relative z-30 shadow shadow-secondary/10">
