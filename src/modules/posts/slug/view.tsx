@@ -17,6 +17,10 @@ import { usePathname, useRouter } from "next/navigation";
 import readTime from "@/lib/read-time";
 import { finishViewTransition } from "@/lib/view-transition";
 import dynamic from "next/dynamic";
+import TimeBoard from "./components/time-board";
+import PegboardShelf from "./components/pegboard-shelf";
+import ChessClock from "./components/chess-clock";
+import Portrait from "./components/portrait";
 
 const ArrowToTop = dynamic(() => import("../components/arrow-to-top"));
 const ImageKit = dynamic(
@@ -92,13 +96,13 @@ export default function PostBySlugView({
   return (
     <>
       <div className="flex flex-col gap-4 w-full max-w-screen-lg mx-auto relative px-4 md:px-6 xl:px-0">
-        <div className="flex flex-col gap-4 w-full">
+        <div className="flex flex-col gap-4 w-full text-sm">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
                 <Link
                   href="/"
-                  className="text-secondary opacity-50 hover:opacity-80 font-medium duration-200 text-xs md:text-base"
+                  className="text-secondary opacity-50 hover:opacity-80 font-medium duration-200"
                 >
                   Home
                 </Link>
@@ -107,115 +111,110 @@ export default function PostBySlugView({
               <BreadcrumbItem>
                 <Link
                   href="/posts"
-                  className="text-secondary opacity-50 hover:opacity-80 font-medium duration-200 text-xs md:text-base"
+                  className="text-secondary opacity-50 hover:opacity-80 font-medium duration-200"
                 >
                   Posts
                 </Link>
               </BreadcrumbItem>
               <BreadcrumbSeparator>/</BreadcrumbSeparator>
-              <BreadcrumbItem className="text-secondary opacity-80 font-medium text-xs md:text-base">
+              <BreadcrumbItem className="text-secondary opacity-80 font-medium">
                 {post.body.title}
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
-          <div className="flex flex-col mt-4">
-            <div className="flex items-center gap-4 mb-3">
-              {post.body.tags.split(", ")?.map((tag: string, index: number) => (
-                <div
-                  key={index}
-                  className="shadow-inner shadow-secondary/10 bg-secondary/[0.02] text-secondary/70 font-medium text-xs md:text-sm py-2 px-3 rounded-full"
-                >
-                  {tag}
+          <header className="pegboard relative flex flex-col gap-5 md:gap-10 rounded-[24px] p-5 pt-9 sm:p-8 sm:pt-11 md:p-10 md:pt-12 mt-2">
+            {/* Corner mounting pegs */}
+            {[
+              "top-3.5 left-3.5",
+              "top-3.5 right-3.5",
+              "bottom-3.5 left-3.5",
+              "bottom-3.5 right-3.5",
+            ].map((pos) => (
+              <span
+                key={pos}
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute flex size-3 items-center justify-center rounded-full bg-white border border-secondary/20 shadow-[0_1px_2px_rgba(31,77,58,0.18),inset_0_1px_1px_rgba(255,255,255,0.9)]",
+                  pos,
+                )}
+              >
+                <span className="size-1 rounded-full bg-secondary/25" />
+              </span>
+            ))}
+
+            <div className="flex gap-12 justify-between">
+              <div className="flex flex-col gap-10">
+                {/* Pinned sticker tags */}
+                {/* <div className="flex flex-wrap items-center gap-2.5">
+                  {post.body.tags
+                    .split(",")
+                    .map((tag: string) => tag.trim())
+                    .filter(Boolean)
+                    .map((tag: string, index: number) => (
+                      <div
+                        key={index}
+                        className="p-1 rounded-xl bg-white shadow-[0_1px_2px_rgba(31,77,58,0.22),0_4px_10px_rgba(31,77,58,0.14)] odd:-rotate-2 even:rotate-2 hover:rotate-0 hover:-translate-y-0.5 transition-all duration-200"
+                      >
+                        <div className="relative px-3 py-1 rounded-[8px] bg-secondary/45">
+                          <div className="absolute top-1 left-1 border-t-[2px] border-l-[2px] size-2 rounded-tl-sm border-primary" />
+                          <p className="font-plusJakarta text-xs font-bold text-primary leading-none whitespace-nowrap">
+                            {tag}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                </div> */}
+
+                {/* Pinned title note card */}
+                <div className="flex flex-col gap-2.5 p-4 sm:p-6 rounded-2xl bg-white/95 border border-secondary/10 shadow-[0_1px_2px_rgba(31,77,58,0.14),0_6px_16px_rgba(31,77,58,0.06)]">
+                  <h1 className="font-bricolage font-bold text-[26px] sm:text-[34px] md:text-[42px] leading-[1.1] text-secondary/85 text-balance">
+                    {post.body.title}
+                  </h1>
+                  <p className="font-plusJakarta text-sm md:text-base font-medium leading-relaxed text-secondary/55 text-pretty">
+                    {post.body.abstract}
+                  </p>
                 </div>
-              ))}
-            </div>
-            <div className="flex flex-col gap-2">
-              <h1 className="font-[600] text-[30px] sm:text-[36px] md:text-[48px] leading-none text-secondary/70 text-balance">
-                {post.body.title}
-              </h1>
-              <p className="font-plusJakarta font-bold text-secondary/50">
-                {post.body.abstract}
-              </p>
-            </div>
-            <div
-              style={{ viewTransitionName: "post-cover" }}
-              className="relative h-[280px] md:h-[440px] w-full rounded-lg overflow-hidden my-6"
-            >
-              <ImageKit
-                src={post.body.thumbnail}
-                alt="Blog Thumbnail Image"
-                className="object-cover object-center w-full"
-                sizes="1280px"
-                loading="eager"
-                fill
-              />
-            </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-              <div className="flex flex-col gap-[2px]">
-                <p className="text-secondary/50 font-medium text-xs">Author</p>
 
-                <p className="font-plusJakarta text-sm font-black text-secondary/70">
-                  Ardiansyah Halim Putra
-                </p>
+                {/* Wooden pegboard shelf holding metadata & studio props */}
+                <PegboardShelf date={post.body.publishedOn}>
+                  <Portrait />
+
+                  <ChessClock minutes={readingTime} />
+                </PegboardShelf>
               </div>
 
-              <div className="flex flex-col gap-[2px]">
-                <p className="text-secondary/50 font-medium text-xs">
-                  Posted On
-                </p>
-
-                <p className="font-plusJakarta text-sm font-black text-secondary/70">
-                  {dayjs(post.body.publishedOn).format("DD MMMM, YYYY")}
-                </p>
-              </div>
-
-              <div className="flex flex-col md:items-end gap-[2px] ml-auto">
-                <p className="text-secondary/50 font-medium text-xs">
-                  Reading Time
-                </p>
-
-                <p className="font-plusJakarta text-sm font-black text-secondary/70">
-                  {readingTime} min{readingTime > 1 && "s"}
-                </p>
+              {/* Pinned hero photo frame (kept straight for clean post-cover transition) */}
+              <div className="relative group p-2 md:p-3 rounded-[20px] md:rounded-[24px] w-full max-w-xs bg-white shadow-[0_1px_2px_rgba(31,77,58,0.22),0_8px_20px_rgba(31,77,58,0.12)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 h-4 w-16 rounded-sm bg-secondary/15 border border-white/80 shadow-sm -rotate-1 backdrop-blur-[2px]"
+                />
+                <div
+                  style={{ viewTransitionName: "post-cover" }}
+                  className="relative h-full w-full rounded-[12px] md:rounded-[14px] overflow-hidden"
+                >
+                  <ImageKit
+                    src={post.body.thumbnail}
+                    alt="Blog Thumbnail Image"
+                    className="object-cover object-center w-full scale-100 group-hover:scale-110 duration-300"
+                    sizes="1280px"
+                    loading="eager"
+                    fill
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-[120%] bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 transition-transform duration-700 ease-out group-hover:translate-x-[120%]"
+                  />
+                  <div className="absolute top-1 md:top-2 left-1 md:left-2 border-t-[2px] md:border-t-[3px] border-l-[2px] md:border-l-[3px] size-2 md:size-3 rounded-tl-md border-primary" />
+                </div>
               </div>
             </div>
-          </div>
+          </header>
         </div>
 
-        <div className="flex gap-10 w-full mt-6 md:mt-12">
-          <div className="w-full" id="main-content">
-            <MDXRemote {...mdxSource} components={mdxComponents} lazy={true} />
-          </div>
-
-          <div className="hidden lg:block w-full max-w-[320px] h-full sticky top-28">
-            <article className="gap-4 mt-6 border-2 border-dashed border-secondary/20 rounded-[20px] p-6 pt-8 relative shadow-inner shadow-secondary/10">
-              <div className="absolute top-[-28px] left-[26px] w-fit p-2 px-3 bg-primary">
-                <div className="p-3 rounded-[8px] w-fit h-fit shadow-inner shadow-secondary/10 bg-secondary/[0.2]">
-                  <p className="shadowed-text text-primary text-[16px] font-[600]">
-                    On This Page
-                  </p>
-                </div>
-              </div>
-
-              <section className="rounded-[20px] w-fit h-fit bg-secondary/[0.01] flex flex-col gap-3">
-                {tableContents.map((content: string, key: number) => (
-                  <p
-                    key={key}
-                    className={cn(
-                      "font-plusJakarta font-bold text-sm text-secondary/20 text-pretty duration-200 cursor-pointer hover:text-secondary/70",
-                      currentActive === key && "text-secondary/70",
-                    )}
-                    onClick={() =>
-                      handleTOCClick(content.replaceAll("#", "").trimStart())
-                    }
-                  >
-                    {content.replaceAll("#", "").trimStart()}
-                  </p>
-                ))}
-              </section>
-            </article>
-          </div>
+        <div className="max-w-xl mx-auto mt-6 md:mt-12" id="main-content">
+          <MDXRemote {...mdxSource} components={mdxComponents} lazy={true} />
         </div>
       </div>
 

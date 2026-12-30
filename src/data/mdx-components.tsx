@@ -11,7 +11,7 @@ export const mdxComponents = {
   p: (props: any) => (
     <p
       {...props}
-      className="text-xs md:text-sm font-bold font-plusJakarta text-secondary/50 my-4 leading-[1.3rem] md:leading-[1.6rem] text-pretty first:mt-0"
+      className="text-xs md:text-sm font-semibold font-plusJakarta text-secondary/50 my-4 leading-[1.3rem] md:leading-[1.6rem] text-pretty first:mt-0"
     />
   ),
   h2: (props: any) => {
