@@ -266,21 +266,14 @@ export default function PostsView({ posts, searchQuery }: PostsViewProps) {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 h-full">
-            {filteredPosts
+            {[...filteredPosts]
               .sort(
                 (a, b) =>
                   new Date(b.body.publishedOn).getTime() -
                   new Date(a.body.publishedOn).getTime(),
               )
               .map((post: PostItemProps, index: number) => (
-                <DelayedItem
-                  key={index}
-                  start="bottom"
-                  end="top"
-                  delay={Math.min(index * 0.08, 0.2)}
-                >
-                  <PostItem key={index} post={post} />
-                </DelayedItem>
+                <PostItem key={post.slug} post={post} index={index} />
               ))}
           </div>
         )}
