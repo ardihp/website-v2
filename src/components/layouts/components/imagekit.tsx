@@ -8,7 +8,7 @@ export default function ImageKit(props: IKImageProps) {
   return (
     <>
       <Image urlEndpoint={urlEndpoint} loading="lazy" {...props} />
-      <div className="w-full h-full absolute top-0 duration-700 bg-black/30" />
+      <div className="w-full h-full absolute top-0 duration-700 bg-black/20" />
     </>
   );
 }
