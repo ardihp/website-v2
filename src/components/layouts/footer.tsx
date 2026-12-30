@@ -79,7 +79,7 @@ export default function FooterSection() {
               {loadingSong ? (
                 <Skeleton className="size-16 rounded-xl shrink-0" />
               ) : song?.albumImageUrl ? (
-                <div className="shadow-[0_1px_2px_rgba(31,77,58,0.25),0_4px_10px_rgba(31,77,58,0.15)] p-1.5 rounded-2xl -rotate-2 hover:rotate-0 hover:-translate-y-0.5 duration-300">
+                <div className="shadow-[0_1px_2px_rgba(31,77,58,0.25),0_4px_10px_rgba(31,77,58,0.15)] p-1 rounded-2xl -rotate-2 hover:rotate-0 hover:-translate-y-0.5 duration-300">
                   <div className="relative rounded-[6px] md:rounded-[12px] w-fit h-fit bg-secondary/30 overflow-hidden">
                     <Link
                       href={song.songUrl}
@@ -95,7 +95,7 @@ export default function FooterSection() {
                         title={`${song?.title} - ${song?.artist}`}
                       />
                     </Link>
-                    <div className="absolute top-1.5 left-1.5 border-t-[3px] border-l-[3px] size-2.5 rounded-tl-md border-primary" />
+                    <div className="absolute top-1.5 left-1.5 border-t-[3px] border-l-[3px] size-2 rounded-tl-md border-primary" />
                   </div>
                 </div>
               ) : (
